@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SwordSec × OrcaRouter — Partnership Proposal</title>
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121821; --panel2:#0e141b; --ink:#e8edf3; --mut:#9aa7b4;
+    --acc:#ff6a3d; --acc2:#3ddc97; --line:#1f2a36;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
+  .slide{max-width:1040px;margin:0 auto;padding:72px 64px 88px;min-height:100vh;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--line)}
+  .kicker{color:var(--acc);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-bottom:18px}
+  h1{font-size:54px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
+  h2{font-size:34px;line-height:1.15;font-weight:750;letter-spacing:-.01em;margin-bottom:28px}
+  h3{font-size:18px;font-weight:700;margin-bottom:8px}
+  p{color:var(--mut);font-size:17px;max-width:780px}
+  p.lead{color:var(--ink);font-size:21px;max-width:820px}
+  .sub{color:var(--mut);font-size:15px;margin-top:14px}
+  .grid{display:grid;gap:16px;margin-top:28px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:1fr 1fr 1fr}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card p{font-size:14.5px}
+  .big{font-size:40px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+  .big .unit{font-size:16px;color:var(--mut);font-weight:600;margin-left:4px}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);border:1px solid #1e4d3a;background:#0e241b;padding:4px 9px;border-radius:999px;margin-bottom:14px}
+  .num{color:var(--acc);font-weight:800}
+  ul{list-style:none}
+  li{color:var(--mut);font-size:15.5px;padding-left:20px;position:relative;margin:8px 0}
+  li:before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:2px;background:var(--acc)}
+  .foot{color:#5c6a78;font-size:12.5px;margin-top:40px;max-width:860px}
+  .table{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:26px}
+  .tr{display:grid;grid-template-columns:1.2fr 1fr 1fr;border-top:1px solid var(--line)}
+  .tr:first-child{border-top:none;background:#0f1620}
+  .td{padding:14px 18px;font-size:14.5px;color:var(--mut)}
+  .th{color:var(--ink);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  .cover{justify-content:center}
+  .cover h1{font-size:64px}
+  .cover .brand{color:var(--acc)}
+  .meta{margin-top:28px;color:var(--mut);font-size:14px}
+  .divider{height:3px;width:84px;background:var(--acc);margin:26px 0}
+  .q{font-size:24px;line-height:1.4;color:var(--ink);font-style:italic;max-width:760px;border-left:3px solid var(--acc);padding-left:22px}
+  .q .src{display:block;font-style:normal;color:var(--mut);font-size:13.5px;margin-top:14px}
+  @media print{
+    .slide{page-break-after:always;min-height:auto;padding:48px 40px}
+    body{background:#fff;color:#111}
+    .card{background:#f6f8fa;border-color:#dde3ea}
+    p,li,.td{color:#3d4650}
+    .kicker{color:#c2410c}
+    .foot{color:#7a8590}
+  }
+  @media (max-width:760px){
+    .slide{padding:44px 24px}
+    h1{font-size:38px}.cover h1{font-size:42px}h2{font-size:28px}
+    .g2,.g3{grid-template-columns:1fr}
+    .tr{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="slide cover">
+  <div class="kicker">Partnership proposal · December 2026</div>
+  <h1><span class="brand">SwordSec</span> × OrcaRouter</h1>
+  <div class="divider"></div>
+  <p class="lead">Put agent-attack defense, offensive AI testing and a zero-markup model gateway inside the SwordSec offering — under your brand, for your 75+ clients.</p>
+  <div class="meta">Prepared for Oğuzhan Kılıç (COO) and Seyfullah Kılıç · Ankara · Confidential</div>
+</section>
+
+<!-- 2 THE SHIFT -->
+<section class="slide">
+  <div class="kicker">01 · The shift</div>
+  <h2>Your clients' attack surface now includes their AI.</h2>
+  <p class="lead">Every site with an agent-facing surface is being probed by other agents. Annual testing covers the day it ran, not the Wednesday after. The attackers test every day now — and they run AI agents.</p>
+  <div class="grid g3">
+    <div class="card"><div class="big">24/7</div><p>Agentic attackers scan and attempt exploitation around the clock. A yearly test is a snapshot of one week.</p></div>
+    <div class="card"><div class="big">0%</div><p>token markup on 200+ models. Your clients' AI spend becomes a manageable, transparent line, not a tax.</p></div>
+    <div class="card"><div class="big">1 tag</div><p>is all Shield needs to start watching live traffic and showing which agents already probe a site.</p></div>
+  </div>
+  <div class="foot">Figures on this page are positioning, not benchmarks. Product claims are footnoted with their source on the claims page.</div>
+</section>
+
+<!-- 3 WHY SWORD SEC -->
+<section class="slide">
+  <div class="kicker">02 · Why SwordSec</div>
+  <h2>You already sell the category. We plug the products into it.</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>What you have</h3>
+      <ul>
+        <li>75+ clients across 15+ countries</li>
+        <li>Attack surface management and external threat intel (SwordEye)</li>
+        <li>Defense-industry DNA and the trust that comes with it</li>
+        <li>A thin team that cannot realistically build four product lines</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What the market now asks you for</h3>
+      <ul>
+        <li>"Can you protect us from AI agent attacks?"</li>
+        <li>"Who tests our AI features before we ship?"</li>
+        <li>"Can we keep AI data inside our own perimeter?"</li>
+        <li>"Can you make all of that one invoice?"</li>
+      </ul>
+    </div>
+  </div>
+  <p class="sub">Shield is the inbound answer to the first question. OrcaCyber and OrcaPod are the testing layer. The gateway is the plumbing underneath. One account, one wallet, offense and defense.</p>
+</section>
+
+<!-- 4 PRODUCTS -->
+<section class="slide">
+  <div class="kicker">03 · The stack</div>
+  <h2>Four products, one partnership.</h2>
+  <div class="grid g2">
+    <div class="card">
+      <span class="tag">Defense</span>
+      <h3>Orca Shield</h3>
+      <p>Decoys at the edge that lure attacking agents away from real assets. Attackers burn their own tokens against fakes while your clients keep the evidence. Team and Enterprise plans, live pricing from $499/month per deployment.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Offense</span>
+      <h3>OrcaCyber</h3>
+      <p>The cyber model line: Zero for P0/P1 vulnerability research, Ultra for whole-repo scanning. Gated to verified security research workspaces — the gate is part of the trust story.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Workshop</span>
+      <h3>OrcaPod</h3>
+      <p>16 pentest harnesses and 17 cyber models running in sandboxed cloud workers, verified-domain scope, from $500/month. Continuous testing without tooling on anyone's laptop.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Gateway</span>
+      <h3>OrcaRouter</h3>
+      <p>200+ models through one OpenAI-compatible API, 0% token markup, BYOK supported. Deepseek up to 35% off depending on usage. The cost layer under every AI feature your clients build.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 HOW SHIELD WORKS -->
+<section class="slide">
+  <div class="kicker">04 · Shield in one slide</div>
+  <h2>Make attacking your client expensive.</h2>
+  <p class="lead">Shield plants believable decoys in front of the real assets. Attacking agents follow them, spend their own budget on fake targets, and leave a full trail of what they tried. Nothing touches production.</p>
+  <div class="table">
+    <div class="tr"><div class="td th">What happens</div><div class="td th">Without Shield</div><div class="td th">With Shield</div></div>
+    <div class="tr"><div class="td">Agent probes the site</div><div class="td">Hits real surface, learns the layout</div><div class="td">Hits decoys, learns nothing real</div></div>
+    <div class="tr"><div class="td">Exploit attempts</div><div class="td">Consumes your resources</div><div class="td">Burns the attacker's tokens</div></div>
+    <div class="tr"><div class="td">Evidence</div><div class="td">Scattered logs</div><div class="td">Full attack trail per agent</div></div>
+    <div class="tr"><div class="td">Economics</div><div class="td">Attacker pays little</div><div class="td">Attacker pays for their own effort</div></div>
+  </div>
+  <div class="foot">Vendor-reported internal test results: 87% attack diversion, 83% poisoning success, 5x attacker time. These are our numbers, not an independently reproduced benchmark. No guaranteed slowdown claim — the line is “the attacker pays for their own effort.”</div>
+</section>
+
+<!-- 6 THE MATH -->
+<section class="slide">
+  <div class="kicker">05 · The math</div>
+  <h2>What a resold line looks like on your book.</h2>
+  <p class="lead">Illustrative only, at live list pricing before any partnership margin: if even a fraction of your 75 clients take a Shield deployment, the line becomes recurring revenue on accounts you already own.</p>
+  <div class="grid g3">
+    <div class="card"><div class="big">$499<span class="unit">/mo</span></div><p>Shield Team, live list price per deployment. Enterprise quoted by site.</p></div>
+    <div class="card"><div class="big">10<span class="unit">clients</span></div><p>at Team list = $59,880/year of product revenue before any margin structure is applied.</p></div>
+    <div class="card"><div class="big">$0</div><p>infrastructure for you to run. The service is hosted and operated by OrcaRouter.</p></div>
+  </div>
+  <p class="sub">No revenue share, margin or bounty number is fixed in this document. Those are agreed per structure, in writing, before the first pilot invoice. Your own platform usage also rides the gateway discount ladder — deepseek up to 35% off depending on usage.</p>
+</section>
+
+<!-- 7 STRUCTURES -->
+<section class="slide">
+  <div class="kicker">06 · Partnership structure</div>
+  <h2>Three lanes. Pick one, or mix them per account.</h2>
+  <div class="grid g3">
+    <div class="card">
+      <h3>A · Reseller</h3>
+      <p>You sell Shield and OrcaCyber under the SwordSec brand. Per-client subscription with an agreed reseller margin, tiered by volume. You own the client relationship; we run the service and second-line support.</p>
+    </div>
+    <div class="card">
+      <h3>B · Referral</h3>
+      <p>You introduce the account, we close and operate it, you take a referral bounty per closed deployment, tiered by volume. Zero delivery load on your team.</p>
+    </div>
+    <div class="card">
+      <h3>C · Co-sell</h3>
+      <p>Joint offer: SwordEye external intel plus Shield edge decoys, sold as one managed defense package to the defense and regulated accounts you already serve. Joint pricing, joint case study.</p>
+    </div>
+  </div>
+  <p class="sub">Recommended start: lane B on two or three existing clients as a 30-day pilot, then move the wins into lane A for recurring margin.</p>
+</section>
+
+<!-- 8 BENEFITS -->
+<section class="slide">
+  <div class="kicker">07 · What you get</div>
+  <h2>The benefits, plainly.</h2>
+  <div class="grid g2">
+    <div class="card"><h3>New recurring revenue</h3><p>On accounts you already own and already trust you. No new client acquisition cost for the first deals.</p></div>
+    <div class="card"><h3>No build, no ops</h3><p>Hosted products, OrcaRouter on second line. Your nine people keep selling and advising instead of running infrastructure.</p></div>
+    <div class="card"><h3>A trust story for defense clients</h3><p>Zero data retention on supported routes, signed ZDR available, gated access, verified-domain scope for offensive work. The story your sector requires.</p></div>
+    <div class="card"><h3>Cheaper AI for your own platform</h3><p>Your production AI runs on the gateway at 0% markup, with deepseek up to 35% off depending on usage as you scale.</p></div>
+    <div class="card"><h3>Co-marketing</h3><p>Joint case study on the first win, built-with listing, and a reference you can show the next ten clients.</p></div>
+    <div class="card"><h3>First mover in your market</h3><p>Agent-attack defense is new in the region. The partner who brings it first sets the reference price and the vocabulary.</p></div>
+  </div>
+</section>
+
+<!-- 9 PILOT -->
+<section class="slide">
+  <div class="kicker">08 · The pilot</div>
+  <h2>30 days. Three clients. No invoice until it proves itself.</h2>
+  <div class="table">
+    <div class="tr"><div class="td th">Step</div><div class="td th">What happens</div><div class="td th">Who</div></div>
+    <div class="tr"><div class="td">1 · Pick targets</div><div class="td">Two or three clients with public-facing surfaces and appetite for defense</div><div class="td">SwordSec</div></div>
+    <div class="tr"><div class="td">2 · Watch mode</div><div class="td">Shield deployed in observation mode; see which agents already probe them</div><div class="td">OrcaRouter</div></div>
+    <div class="tr"><div class="td">3 · Review</div><div class="td">Joint readout: what attacked, what the decoys caught, what it would have cost</div><div class="td">Both</div></div>
+    <div class="tr"><div class="td">4 · Decide</div><div class="td">Convert to a paying deployment and sign the lane A structure, or walk away</div><div class="td">SwordSec</div></div>
+  </div>
+  <p class="sub">If the readout is not compelling, there is no invoice and no obligation. If it is, you have a reference and a resale line.</p>
+</section>
+
+<!-- 10 NEXT -->
+<section class="slide">
+  <div class="kicker">09 · Next steps</div>
+  <h2>One call to pick the lane, then the pilot starts.</h2>
+  <ul>
+    <li><strong>This week:</strong> 30 minutes with Oğuzhan and Seyfullah to choose A, B, or C for the first accounts.</li>
+    <li><strong>Next week:</strong> pilot clients nominated, watch mode deployed, verification done.</li>
+    <li><strong>Day 30:</strong> joint readout, structure signed for the first paying deployments.</li>
+    <li><strong>Quarter:</strong> reseller margin agreed on the pilot results, not on a guess.</li>
+  </ul>
+  <p class="sub" style="margin-top:26px">On the funding question raised in our December meeting: that is a separate internal conversation, and you will get a real answer from us, not a maybe. It is not part of this proposal and nothing here depends on it.</p>
+</section>
+
+<!-- 11 CLAIMS -->
+<section class="slide">
+  <div class="kicker">Appendix · Claims and caveats</div>
+  <h2>What is verified, what is ours, what is still moving.</h2>
+  <ul>
+    <li><strong>Live pricing:</strong> Shield Team from $499/month, Team and Enterprise plans. Enterprise quoted per site. Quote the live page.</li>
+    <li><strong>Vendor-reported:</strong> 87% attack diversion, 83% poisoning success, 5x attacker time — our internal test numbers, not an independent audit.</li>
+    <li><strong>No guaranteed slowdown:</strong> the claim is “the attacker pays for their own effort,” never a promised speed reduction.</li>
+    <li><strong>Gated access:</strong> OrcaCyber and offensive workers require a verified security research workspace; workers start only for domains the workspace owns.</li>
+    <li><strong>To be agreed in writing:</strong> reseller margin, referral bounty, exclusivity, SLA terms. None are fixed in this document.</li>
+  </ul>
+  <div class="foot">Prepared by Rayyan Arshad, OrcaRouter · December 2026 · Confidential — for SwordSec only.</div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrcaPod for continuous pentest tooling</title>
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121821; --ink:#e8edf3; --mut:#9aa7b4;
+    --acc:#ff6a3d; --acc2:#3ddc97; --line:#1f2a36;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
+  .slide{max-width:1000px;margin:0 auto;padding:68px 60px 80px;min-height:100vh;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--line)}
+  .kicker{color:var(--acc);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-bottom:16px}
+  h1{font-size:52px;line-height:1.06;font-weight:800;letter-spacing:-.02em}
+  h2{font-size:32px;line-height:1.15;font-weight:750;margin-bottom:26px}
+  h3{font-size:17px;font-weight:700;margin-bottom:8px}
+  p{color:var(--mut);font-size:17px;max-width:760px}
+  p.lead{color:var(--ink);font-size:21px;max-width:780px}
+  .sub{color:var(--mut);font-size:15px;margin-top:14px}
+  .grid{display:grid;gap:16px;margin-top:26px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:1fr 1fr 1fr}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card p{font-size:14.5px}
+  .big{font-size:36px;font-weight:800;letter-spacing:-.02em}
+  .big .unit{font-size:15px;color:var(--mut);font-weight:600;margin-left:4px}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);border:1px solid #1e4d3a;background:#0e241b;padding:4px 9px;border-radius:999px;margin-bottom:12px}
+  ul{list-style:none}
+  li{color:var(--mut);font-size:15.5px;padding-left:20px;position:relative;margin:8px 0}
+  li:before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:2px;background:var(--acc)}
+  .foot{color:#5c6a78;font-size:12.5px;margin-top:34px;max-width:840px}
+  .table{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:24px}
+  .tr{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;border-top:1px solid var(--line)}
+  .tr:first-child{border-top:none;background:#0f1620}
+  .td{padding:12px 16px;font-size:14px;color:var(--mut)}
+  .th{color:var(--ink);font-weight:700;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase}
+  .cover h1{font-size:60px}
+  .cover .brand{color:var(--acc)}
+  .divider{height:3px;width:84px;background:var(--acc);margin:24px 0}
+  .meta{margin-top:26px;color:var(--mut);font-size:14px}
+  .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;margin-top:30px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;font-size:14px;color:var(--ink)}
+  .step span{display:block;color:var(--mut);font-size:12px;margin-top:5px}
+  .arrow{color:var(--acc);font-size:22px;font-weight:700}
+  @media print{
+    .slide{page-break-after:always;min-height:auto;padding:44px 36px}
+    body{background:#fff;color:#111}
+    .card,.step{background:#f6f8fa;border-color:#dde3ea}
+    p,li,.td{color:#3d4650}
+    .kicker{color:#c2410c}
+    .foot{color:#7a8590}
+  }
+  @media (max-width:760px){
+    .slide{padding:40px 22px}
+    h1{font-size:36px}.cover h1{font-size:40px}
+    .g2,.g3{grid-template-columns:1fr}
+    .tr{grid-template-columns:1fr 1fr}
+    .flow{grid-template-columns:1fr}
+    .arrow{transform:rotate(90deg);justify-self:center}
+  }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide cover">
+  <div class="kicker">OrcaPod · for continuous pentest tooling · December 2026</div>
+  <h1>Your tool finds it.<br><span class="brand">The pod proves it.</span></h1>
+  <div class="divider"></div>
+  <p class="lead">You build the brain: the agent, the fixes, the verification logic. We hand you the engine room: sandboxed workers, 16 harnesses, 17 cyber models, one flat plan.</p>
+  <div class="meta">Prepared for Ben Gittins · confidential</div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">01 · The build split</div>
+  <h2>Half of a continuous pentest tool is the runner. That half is weeks.</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>You're building this</h3>
+      <ul>
+        <li>The agent that finds the bug</li>
+        <li>The fix logic</li>
+        <li>The verification story that makes clients buy it</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>The runner underneath is this</h3>
+      <ul>
+        <li>Sandbox isolation per run, torn down clean</li>
+        <li>Harness install, versions, dependencies, maintenance</li>
+        <li>Model access and a bill that doesn't surprise you</li>
+        <li>Evidence per run that survives client scrutiny</li>
+      </ul>
+    </div>
+  </div>
+  <p class="sub">We sell the second column, already built, as an API and a workshop. You keep the first.</p>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">02 · What you get</div>
+  <h2>The runner, wired.</h2>
+  <div class="grid g3">
+    <div class="card"><span class="tag">Sandbox</span><h3>Fresh box per run</h3><p>Isolated cloud workers with signed, expiring links. Nothing runs on your laptop or a client network until a finding holds up.</p></div>
+    <div class="card"><span class="tag">Harnesses</span><h3>16 pentest harnesses</h3><p>OrcaCyber, Strix, RedAmon, PentAGI, HexStrike and the rest, plus 11 coding harnesses for the fix side. Hosted, not installed.</p></div>
+    <div class="card"><span class="tag">Models</span><h3>17 cyber models</h3><p>OrcaCyber Zero and Ultra, abliterated lines, open-weight specialists. Served over an OpenAI-compatible endpoint your orchestrator already speaks.</p></div>
+  </div>
+  <div class="foot">Offensive workers start only for domains the workspace has verified. The gate is part of the product. Neither the catalog nor the safety floor is “unrestricted.”</div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kicker">03 · How it plugs in</div>
+  <h2>Your loop, with the runner replaced.</h2>
+  <div class="flow">
+    <div class="step">Your agent<br><span>finds the issue</span></div>
+    <div class="arrow">→</div>
+    <div class="step">Pod worker<br><span>runs the attack in a sandbox</span></div>
+    <div class="arrow">→</div>
+    <div class="step">Proof + fix<br><span>evidence out, patch applied, re-run clean</span></div>
+  </div>
+  <p class="sub" style="margin-top:26px">Verification is a re-run in a fresh box. That's the sentence that sells your tool to a client — and it's the part you don't have to build.</p>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker">04 · The money</div>
+  <h2>A flat plan instead of a wallet that empties mid-build.</h2>
+  <div class="table">
+    <div class="tr"><div class="td th">Plan</div><div class="td th">Monthly</div><div class="td th">Credits inside</div><div class="td th">Workers</div></div>
+    <div class="tr"><div class="td">Cyber 500</div><div class="td">$500</div><div class="td">$750</div><div class="td">1</div></div>
+    <div class="tr"><div class="td">Cyber 1500 Max</div><div class="td">$1,500</div><div class="td">$2,500</div><div class="td">3</div></div>
+    <div class="tr"><div class="td">Cyber 2500 Ultra</div><div class="td">$2,500</div><div class="td">$5,000</div><div class="td">6</div></div>
+  </div>
+  <p class="sub">Annual billing trims each: $425, $1,275, $2,125 per month. Past the allowance, overflow bills the wallet at published prices with no markup. Pay-as-you-go still works if you prefer it.</p>
+  <div class="foot">Prices are live plan cards as of December 2026 — quote the live page. Credits spend at published model prices.</div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="kicker">05 · Next</div>
+  <h2>One run on a domain you own.</h2>
+  <ul>
+    <li><strong>15 minutes:</strong> tell me where the tool is stuck, I'll tell you straight if the pod fixes it or not.</li>
+    <li><strong>Same day:</strong> verification started, one harness pointed at a domain you control.</li>
+    <li><strong>This week:</strong> your tool runs one attack end to end in a pod worker, you keep the evidence.</li>
+  </ul>
+  <div class="foot">Rayyan Arshad · OrcaRouter · rayyan.arshad@orcarouter.today</div>
+</section>
+
+</body>
+</html>
