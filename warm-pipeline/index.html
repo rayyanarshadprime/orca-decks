@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Warm Pipeline — Claimed Account Expansion</title>
+<style>
+  :root{
+    --bg:#f5f5f7; --white:#ffffff; --ink:#1d1d1f; --mut:#6e6e73; --faint:#86868b;
+    --blue:#0071e3; --blue-soft:#e8f2fd; --line:rgba(0,0,0,.07);
+    --shadow:0 1px 2px rgba(0,0,0,.04), 0 14px 44px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
+    scroll-snap-type:y mandatory; overflow-y:scroll;
+  }
+  .slide{
+    min-height:100vh; scroll-snap-align:start;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:72px 110px 96px; position:relative;
+  }
+  .kicker{color:var(--faint);font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
+  h1{font-size:78px;line-height:1.03;font-weight:700;letter-spacing:-.035em}
+  h2{font-size:56px;line-height:1.06;font-weight:700;letter-spacing:-.03em;margin-bottom:28px}
+  h3{font-size:22px;font-weight:650;letter-spacing:-.015em}
+  p.lead{color:var(--mut);font-size:24px;line-height:1.4;max-width:920px;font-weight:450}
+  p.small{color:var(--mut);font-size:16px;line-height:1.45}
+  .accent{color:var(--blue)}
+  .cover .brand{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:17px;font-weight:600;margin-bottom:44px}
+  .dot-mark{width:14px;height:14px;border-radius:50%;background:var(--blue);display:inline-block}
+  .cover h1{font-size:92px;max-width:1050px}
+  .cover .meta{margin-top:44px;color:var(--faint);font-size:16px}
+  .cover .rule{height:1px;background:var(--line);margin:38px 0 26px;max-width:260px}
+
+  .cards{display:grid;gap:22px;margin-top:36px}
+  .c2{grid-template-columns:1fr 1fr}
+  .c3{grid-template-columns:repeat(3,1fr)}
+  .c4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:28px;padding:30px 28px;box-shadow:var(--shadow)}
+  .card p{color:var(--mut);font-size:16px;line-height:1.45;margin-top:10px}
+  .card .tag{display:inline-block;font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);background:var(--blue-soft);padding:5px 10px;border-radius:999px;margin-bottom:14px}
+  .num{font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.06em}
+
+  /* flow */
+  .flow-wrap{margin-top:44px;position:relative}
+  .flow-line{position:absolute;top:43px;left:46px;right:46px;height:2px;background:linear-gradient(90deg,#d7e8fb,#bfd9f6);z-index:0}
+  .flow{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;position:relative;z-index:1}
+  .step{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:20px 18px 22px;box-shadow:var(--shadow);min-height:210px}
+  .step .bubble{width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;margin-bottom:16px;box-shadow:0 4px 14px rgba(0,113,227,.25)}
+  .step h3{font-size:18px;margin-bottom:8px}
+  .step p{color:var(--mut);font-size:14px;line-height:1.42}
+
+  /* chat */
+  .phones{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;margin-top:36px}
+  .chatcard{background:var(--white);border:1px solid var(--line);border-radius:34px;padding:30px;box-shadow:var(--shadow);max-width:780px}
+  .chathead{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#dfe9f5,#c8d9ee);display:flex;align-items:center;justify-content:center;font-weight:650;color:#3a5a7a;font-size:15px}
+  .chathead .who{font-size:15px;font-weight:650}
+  .chathead .sub{font-size:13px;color:var(--faint)}
+  .bubble-msg{background:#f2f2f4;border-radius:22px 22px 22px 8px;padding:18px 20px;font-size:17px;line-height:1.45;color:var(--ink);max-width:640px}
+  .bubble-msg .h{color:var(--faint);font-size:13px;display:block;margin-bottom:6px}
+  .point{display:flex;gap:14px;margin:16px 0}
+  .point .tick{width:22px;height:22px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:0 0 auto;margin-top:2px}
+  .point p{font-size:17px;color:var(--mut);line-height:1.4}
+  .point p b{color:var(--ink);font-weight:600}
+
+  /* lane cards */
+  .lane{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow)}
+  .lane .signal{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+  .lane h3{margin:10px 0 8px;font-size:21px}
+  .lane p{font-size:15px;color:var(--mut);line-height:1.45}
+  .lane .pill{display:inline-block;margin-top:14px;font-size:12.5px;font-weight:650;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:6px 11px}
+
+  /* pipeline bar */
+  .pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:40px}
+  .stage{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px 16px;box-shadow:var(--shadow);position:relative}
+  .stage .st{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+  .stage h3{font-size:16px;margin-top:6px}
+  .stage p{font-size:12.5px;color:var(--mut);margin-top:5px;line-height:1.35}
+  .stage:after{content:"";position:absolute;top:50%;right:-9px;width:10px;height:10px;border-top:2px solid #bfd9f6;border-right:2px solid #bfd9f6;transform:rotate(45deg);background:var(--bg);z-index:2}
+  .stage:last-child:after{display:none}
+  .pipe-note{margin-top:30px;display:flex;gap:14px;align-items:flex-start}
+  .pipe-note .pill{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:6px 11px}
+  .pipe-note p{font-size:15px;color:var(--mut);line-height:1.45}
+
+  /* split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+  .panel{background:var(--white);border:1px solid var(--line);border-radius:28px;padding:32px;box-shadow:var(--shadow)}
+  .panel.b{background:linear-gradient(180deg,#ffffff,#f8fbff)}
+  .panel h3{font-size:25px;margin-bottom:16px}
+  .panel ul{list-style:none}
+  .panel li{font-size:17px;color:var(--mut);line-height:1.45;padding:10px 0;border-top:1px solid var(--line)}
+  .panel li:first-child{border-top:none;padding-top:0}
+  .panel li b{color:var(--ink);font-weight:600}
+  .note{font-size:15px;color:var(--faint);margin-top:18px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
+  .stat{background:var(--white);border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:var(--shadow)}
+  .stat .big{font-size:62px;font-weight:700;letter-spacing:-.04em;color:var(--ink);line-height:1}
+  .stat .big span{font-size:20px;color:var(--faint);font-weight:600;letter-spacing:-.01em}
+  .stat p{font-size:16px;color:var(--mut);margin-top:12px;line-height:1.4}
+  .score-lines{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+  .score-lines div{font-size:16px;color:var(--mut);padding-left:20px;position:relative;line-height:1.4}
+  .score-lines div:before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+
+  /* closing */
+  .closing{text-align:left}
+  .closing h1{font-size:92px;max-width:1100px}
+  .closing p.lead{margin-top:30px}
+  .closing .meta{margin-top:56px;font-size:16px;color:var(--faint)}
+
+  /* nav */
+  .nav{position:fixed;right:30px;bottom:26px;display:flex;align-items:center;gap:10px;z-index:20;background:rgba(255,255,255,.72);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border:1px solid var(--line);border-radius:999px;padding:8px 12px;box-shadow:0 4px 24px rgba(0,0,0,.08)}
+  .nav button{border:none;background:transparent;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:17px;color:var(--ink);display:flex;align-items:center;justify-content:center}
+  .nav button:hover{background:#ececf0}
+  .nav .count{font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums;min-width:44px;text-align:center;font-weight:600}
+  .hint{position:fixed;left:30px;bottom:32px;font-size:12px;color:var(--faint);z-index:20;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+  @media print{
+    body{scroll-snap-type:none;overflow:visible}
+    .slide{min-height:100vh;page-break-after:always;padding:52px 64px}
+    .nav,.hint{display:none}
+  }
+  @media (max-width:900px){
+    .slide{padding:52px 26px 88px}
+    h1,.cover h1,.closing h1{font-size:46px}
+    h2{font-size:36px}
+    p.lead{font-size:19px}
+    .flow,.pipe,.cards,.stats,.split,.phones{grid-template-columns:1fr}
+    .flow-line{display:none}
+    .stage:after{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide cover">
+  <div class="brand"><span class="dot-mark"></span> OrcaRouter · Sales Playbook · December 2026</div>
+  <h1>The warm<br>pipeline.</h1>
+  <div class="rule"></div>
+  <p class="lead">How to grow accounts that are already signed in.</p>
+  <div class="meta">Rayyan Arshad · OrcaRouter</div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">01 · The insight</div>
+  <h2>The cheapest pipeline<br>is already logged in.</h2>
+  <p class="lead">Signed-up workspaces with low spend are not dead leads. They have a login, a usage trail and a wallet. All they need is a reason to come back.</p>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">02 · The shift</div>
+  <h2>No intro. No cold pitch.<br>No new logo.</h2>
+  <div class="cards c3">
+    <div class="card"><span class="tag">Stop</span><h3>Pitching strangers</h3><p>Cold sequences earn opens, not conversations.</p></div>
+    <div class="card"><span class="tag">Start</span><h3>Talking to users</h3><p>They already know the product. Ask how it is going.</p></div>
+    <div class="card"><span class="tag">Then</span><h3>Grow one lane</h3><p>One product matched to what they already do, not a catalog.</p></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kicker">03 · The flow</div>
+  <h2>Claim. Connect. Expand.</h2>
+  <div class="flow-wrap">
+    <div class="flow-line"></div>
+    <div class="flow">
+      <div class="step"><div class="bubble">1</div><h3>Claim</h3><p>Take a low-spend workspace from the console queue.</p></div>
+      <div class="step"><div class="bubble">2</div><h3>Identify</h3><p>Email domain gives the company, person and LinkedIn.</p></div>
+      <div class="step"><div class="bubble">3</div><h3>Research</h3><p>Size, AI surface, compliance, usage mix, wallet.</p></div>
+      <div class="step"><div class="bubble">4</div><h3>Connect</h3><p>LinkedIn request. No note, no pitch.</p></div>
+      <div class="step"><div class="bubble">5</div><h3>Ask</h3><p>After accept: how has it been working for you?</p></div>
+      <div class="step"><div class="bubble">6</div><h3>Expand</h3><p>Introduce one lane matched to their answer.</p></div>
+    </div>
+  </div>
+  <p class="small" style="margin-top:32px">Steps 1 to 2 are Ray in the console. Steps 2 to 6 are Hermes plus Ray.</p>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker">04 · The first message</div>
+  <h2>Experience first.</h2>
+  <div class="phones">
+    <div class="chatcard">
+      <div class="chathead">
+        <div class="avatar">R</div>
+        <div><div class="who">Rayyan · OrcaRouter</div><div class="sub">LinkedIn message · after connect</div></div>
+      </div>
+      <div class="bubble-msg">
+        <span class="h">To the account owner</span>
+        Hey {FirstName} :) I'm Rayyan from OrcaRouter, the team behind the {model} you're running on. Saw your usage picking up, love to see it. How's it been working for you? Curious what you're building with it.
+      </div>
+    </div>
+    <div>
+      <div class="point"><div class="tick">1</div><p><b>Greet as a peer.</b> Not a rep with a demo.</p></div>
+      <div class="point"><div class="tick">2</div><p><b>Name the model they use.</b> It proves we read the account.</p></div>
+      <div class="point"><div class="tick">3</div><p><b>One open question.</b> No price, no pitch, no link.</p></div>
+      <p class="note">Numbers stay under the words. Spend, usage and seats live in the console, not in the message.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="kicker">05 · After the answer</div>
+  <h2>One signal. One lane.</h2>
+  <div class="cards c2" style="grid-template-columns:1fr 1fr">
+    <div class="lane"><div class="signal">Cyber models · security user</div><h3>Pod or Shield</h3><p>Hosted harnesses and cyber models in a sandbox. Defense side sits next to it.</p><span class="pill">Try it on a domain you own</span></div>
+    <div class="lane"><div class="signal">Dev · product · volume</div><h3>Annual or usage deal</h3><p>Their spend opens annual pricing and a usage based rate.</p><span class="pill">Run your numbers</span></div>
+    <div class="lane"><div class="signal">Dormant · wallet left</div><h3>Reactivation</h3><p>The balance is theirs and does not expire. Ask what they were building.</p><span class="pill">Clean start</span></div>
+    <div class="lane"><div class="signal">Regulated · compliance</div><h3>Shield · zero retention</h3><p>Lead with data handling and defense before cost.</p><span class="pill">Data first</span></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="kicker">06 · The pipeline</div>
+  <h2>Account first, deal second.</h2>
+  <div class="pipe">
+    <div class="stage"><div class="st">01</div><h3>Claimed</h3><p>Queue workspace assigned to Ray.</p></div>
+    <div class="stage"><div class="st">02</div><h3>Researched</h3><p>Company, person, score.</p></div>
+    <div class="stage"><div class="st">03</div><h3>Connected</h3><p>LinkedIn accepted.</p></div>
+    <div class="stage"><div class="st">04</div><h3>Experience</h3><p>Reply with their story.</p></div>
+    <div class="stage"><div class="st">05</div><h3>Recommend</h3><p>One lane chosen.</p></div>
+    <div class="stage"><div class="st">06</div><h3>Expanded</h3><p>Upgrade or add a product.</p></div>
+  </div>
+  <div class="pipe-note">
+    <span class="pill">HubSpot</span>
+    <p>No deal on a connect accept. The deal starts when the reply shows intent, moves to qualified when the lane is agreed, and closes as the account expands.</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="kicker">07 · Who does what</div>
+  <h2>Ray in the console.<br>Hermes on the rest.</h2>
+  <div class="split">
+    <div class="panel">
+      <h3>Ray</h3>
+      <ul>
+        <li><b>Claim</b> the workspace in the console</li>
+        <li><b>Copy</b> the email, domain and usage row</li>
+        <li><b>Send</b> the LinkedIn connect and first message</li>
+        <li><b>Talk</b> to the account on the reply</li>
+      </ul>
+    </div>
+    <div class="panel b">
+      <h3>Hermes</h3>
+      <ul>
+        <li><b>Enrich</b> company, person and LinkedIn URL</li>
+        <li><b>Score</b> the account and pick the lane</li>
+        <li><b>Draft</b> the experience message and the lane reply</li>
+        <li><b>Log</b> the note, contact and deal in HubSpot</li>
+      </ul>
+      <p class="note">The agent view of the console masks personal data. The email comes from Ray's signed-in view. Everything after that runs automatically.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="kicker">08 · The scoreboard</div>
+  <h2>Small weekly numbers<br>that compound.</h2>
+  <div class="stats">
+    <div class="stat"><div class="big">15-20 <span>claimed / week</span></div><p>One focused queue block, every week.</p></div>
+    <div class="stat"><div class="big">1 <span>lane per thread</span></div><p>Never a catalog. Match the lane to the answer.</p></div>
+    <div class="stat"><div class="big">6 <span>stages to grow</span></div><p>From claimed workspace to an expanded account.</p></div>
+  </div>
+  <div class="score-lines">
+    <div>Claimed workspaces this week</div>
+    <div>Connected and asked about experience</div>
+    <div>Replies with a real usage story</div>
+    <div>Lanes recommended</div>
+    <div>Accounts expanded</div>
+    <div>Revenue added from existing users</div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide closing">
+  <div class="kicker">The ask</div>
+  <h1>Claim 20.<br>Ask how it's going.<br><span class="accent">Grow one lane.</span></h1>
+  <p class="lead">The users are already here. Start the conversation with the ones who signed up and stopped spending.</p>
+  <div class="meta">Rayyan Arshad · OrcaRouter · December 2026</div>
+</section>
+
+<div class="hint">← → or scroll to move</div>
+<div class="nav">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <span class="count" id="count">1 / 10</span>
+  <button id="next" aria-label="Next slide">›</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const count = document.getElementById('count');
+  let i = 0;
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides[i].scrollIntoView({behavior:'smooth'});
+    count.textContent = (i + 1) + ' / ' + slides.length;
+  }
+  document.getElementById('next').onclick = () => show(i + 1);
+  document.getElementById('prev').onclick = () => show(i - 1);
+  document.addEventListener('keydown', (e) => {
+    if (['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    if (['ArrowUp','ArrowLeft','PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+  });
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { i = slides.indexOf(en.target); count.textContent = (i + 1) + ' / ' + slides.length; } });
+  }, { threshold: .55 });
+  slides.forEach((s) => obs.observe(s));
+</script>
+</body>
+</html>
