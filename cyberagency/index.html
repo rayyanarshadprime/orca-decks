@@ -61,6 +61,17 @@
   td:last-child,th:last-child{text-align:right}
   td b{color:var(--ink)}
   .note{font-size:14px;color:var(--faint);margin-top:18px;line-height:1.45}
+  .bench{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+  .bench .tile{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:11px 12px;display:flex;align-items:center;gap:11px;box-shadow:var(--shadow);min-height:70px}
+  .bench .ico{width:42px;height:42px;border-radius:12px;background:var(--blue);flex:0 0 42px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:11px;letter-spacing:.02em}
+  .bench .ico svg{width:23px;height:23px;display:block}
+  .bench .ico svg *{fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .bench .tile h3{font-size:15px;line-height:1.12;font-weight:650;letter-spacing:-.01em}
+  .bench .tile p{font-size:11.5px;color:var(--mut);line-height:1.25;margin-top:3px}
+  .bench.models .tile{padding:9px 11px;min-height:62px}
+  .bench.models .tile h3{font-size:13.5px}
+  .bench.models .tile p{font-size:10.5px}
+  .bench.models .ico{width:38px;height:38px;border-radius:11px;flex:0 0 38px}
   .pill{display:inline-block;font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:6px 11px;letter-spacing:.02em}
   .closing .big{font-size:72px;line-height:1.04;font-weight:700;letter-spacing:-.035em;max-width:1080px}
   .closing p.lead{margin-top:30px}
@@ -151,9 +162,63 @@
   <p class="note">Usage is defined, not unlimited. Overflow bills at published rates with zero markup. Annual terms and client-domain verification are confirmed in writing after the pilot.</p>
 </section>
 
+<section class="slide">
+  <div class="kicker">05 · What you get</div>
+  <h2>16 attack harnesses.<br>All in your workspace.</h2>
+  <p class="small" style="font-size:18px">Every pentest harness in the catalogue. New harnesses land in the plan.</p>
+  <div class="bench">
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="#fff" stroke="none"/></svg></div><div><h3>RedAmon</h3><p>Recon + exploit</p></div></div>
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2.5 20.2,7.2 20.2,16.8 12,21.5 3.8,16.8 3.8,7.2"/></svg></div><div><h3>Cairn</h3><p>CTF-grade planner</p></div></div>
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2.5 21.5,12 12,21.5 2.5,12"/></svg></div><div><h3>PentestGPT</h3><p>Guided test plans</p></div></div>
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,3.5 21,20 3,20"/></svg></div><div><h3>AutoPentester</h3><p>Subtask execution</p></div></div>
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></div><div><h3>MAPTA</h3><p>Multi-agent testing</p></div></div>
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="8,4 17,12 8,20"/><polyline points="13,4 22,12 13,20"/></svg></div><div><h3>VulnBot</h3><p>Web app testing</p></div></div>
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16"/><path d="M13 6l6 6-6 6"/></svg></div><div><h3>ARTEX</h3><p>Asset + exploration graphs</p></div></div>
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12.0,3.0 14.2,8.9 20.6,9.2 15.6,13.2 17.3,19.3 12.0,15.8 6.7,19.3 8.4,13.2 3.4,9.2 9.8,8.9"/></svg></div><div><h3>Strix</h3><p>OWASP Top 10 + PoC</p></div></div>
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h9a4 4 0 0 0 .5-8 5.5 5.5 0 0 0-10.7 1.4A3.4 3.4 0 0 0 7 18Z"/></svg></div><div><h3>BugTraceAI</h3><p>Recon to validated report</p></div></div>
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg></div><div><h3>CyberStrike</h3><p>7,600+ methodology docs</p></div></div>
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg></div><div><h3>CyberStrikeAI</h3><p>4 agent modes</p></div></div>
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/></svg></div><div><h3>HexStrike AI</h3><p>150+ tools over MCP</p></div></div>
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2.8 21,9.2 17.6,20 6.4,20 3,9.2"/></svg></div><div><h3>PentAGI</h3><p>20+ tools via functions</p></div></div>
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="4,5 20,5 22,19 2,19"/></svg></div><div><h3>hackingBuddyGPT</h3><p>Human-like tester</p></div></div>
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,2.5 16,2.5 21.5,8 21.5,16 16,21.5 8,21.5 2.5,16 2.5,8"/></svg></div><div><h3>PentestAgent</h3><p>Crew mode</p></div></div>
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="13,2 4.5,13.5 11,13.5 10,22 19.5,10.5 13,10.5"/></svg></div><div><h3>OrcaCyber</h3><p>Flagship P0/P1 + zero-days</p></div></div>
+  </div>
+  <p class="note">Plus 11 coding harnesses on the same plan: Claude Code, Codex, Gemini CLI, Goose, Hermes, Kilo Code, oh-my-pi, OpenClaw, OpenCode, OpenHands, pi.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">06 · What you get</div>
+  <h2>17 cyber models.<br>Every plan.</h2>
+  <p class="small" style="font-size:18px">All cyber and abliterated models are included. New models are added as they ship.</p>
+  <div class="bench models">
+    <div class="tile"><div class="ico" style="background:#0071e3">Z1</div><div><h3>Zero 1.0</h3><p>Flagship P0/P1</p></div></div>
+    <div class="tile"><div class="ico" style="background:#0071e3">Z1.5</div><div><h3>Zero 1.5</h3><p>Flagship P0/P1</p></div></div>
+    <div class="tile"><div class="ico" style="background:#0071e3">U</div><div><h3>Ultra 1.0</h3><p>Whole-repo scan</p></div></div>
+    <div class="tile"><div class="ico" style="background:#30b0c7">F</div><div><h3>Flash 1.0</h3><p>Fast / low cost</p></div></div>
+    <div class="tile"><div class="ico" style="background:#30b0c7">K</div><div><h3>K3.1 Pro</h3><p>Mid tier</p></div></div>
+    <div class="tile"><div class="ico" style="background:#ff9500">G</div><div><h3>GLM 5.3</h3><p>1M context</p></div></div>
+    <div class="tile"><div class="ico" style="background:#ff9500">Gf</div><div><h3>GLM 5.3 Flash</h3><p>Fast 1M</p></div></div>
+    <div class="tile"><div class="ico" style="background:#af52de">H</div><div><h3>Hy4</h3><p>Abliterated</p></div></div>
+    <div class="tile"><div class="ico" style="background:#af52de">Hf</div><div><h3>Hy4 Flash</h3><p>Fast abliterated</p></div></div>
+    <div class="tile"><div class="ico" style="background:#0071e3">E</div><div><h3>Ergo 1.0</h3><p>Cyber post-trained</p></div></div>
+    <div class="tile"><div class="ico" style="background:#30b0c7">Q</div><div><h3>Qwen4 35B A3B</h3><p>Newest open-weight</p></div></div>
+    <div class="tile"><div class="ico" style="background:#ff9500">M</div><div><h3>MiMo Flash</h3><p>Specialised</p></div></div>
+    <div class="tile"><div class="ico" style="background:#ff9500">MM</div><div><h3>MiniMax M3.1 Flash</h3><p>Specialised</p></div></div>
+    <div class="tile"><div class="ico" style="background:#ff9500">Q3</div><div><h3>Qwen3.8 Flash Next</h3><p>Specialised</p></div></div>
+    <div class="tile"><div class="ico" style="background:#ff9500">I</div><div><h3>Inkling 2 Mini</h3><p>Specialised</p></div></div>
+    <div class="tile"><div class="ico" style="background:#ff9500">L</div><div><h3>Ling 3.2 Flash</h3><p>Specialised</p></div></div>
+    <div class="tile"><div class="ico" style="background:#ff9500">S</div><div><h3>Step 5 Preview</h3><p>Specialised</p></div></div>
+    <div class="tile"><div class="ico" style="background:#0071e3">NEW</div><div><h3>New models included</h3><p>Every new cyber model</p></div></div>
+    <div class="tile"><div class="ico" style="background:#30b0c7">17</div><div><h3>All 17 on every plan</h3><p>Cyber + abliterated</p></div></div>
+    <div class="tile"><div class="ico" style="background:#30b0c7">API</div><div><h3>OpenAI-compatible API</h3><p>Run from your own tools</p></div></div>
+  </div>
+  <p class="note">Usage is defined, not unlimited. Overflow bills at published rates with zero markup.</p>
+</section>
+
 <!-- 5 -->
 <section class="slide">
-  <div class="kicker">05 · The report</div>
+  <div class="kicker">07 · The report</div>
   <h2>Evidence your client can forward.</h2>
   <div class="econ">
     <div class="panel">
@@ -175,7 +240,7 @@
 </section>
 
 <section class="slide">
-  <div class="kicker">06 · The pilot</div>
+  <div class="kicker">08 · The pilot</div>
   <h2>One client domain. No commitment.</h2>
   <div class="flow-wrap">
     <div class="flow-line"></div>
@@ -190,7 +255,7 @@
 </section>
 
 <section class="slide">
-  <div class="kicker">07 · Why it fits your stack</div>
+  <div class="kicker">09 · Why it fits your stack</div>
   <h2>Attach it to the work you already sell.</h2>
   <div class="cards c3">
     <div class="card"><span class="tag">Compliance</span><h3>Renewal evidence</h3><p>Your clients already buy Essential Eight, ISO 27001, SOC 2 and PCI work. A monthly report gives them fresh evidence between audits.</p></div>
@@ -201,7 +266,7 @@
 </section>
 
 <section class="slide closing">
-  <div class="kicker">08 · Next step</div>
+  <div class="kicker">10 · Next step</div>
   <div class="big">Pick one client domain.<br><span class="accent">See the report first.</span></div>
   <p class="lead">Send the domain and your technical contact. We send the verification step and a short scope note, then confirm the report date.</p>
   <div class="meta">Rayyan Arshad · OrcaRouter · meet.today/with/rayyanarshad/9c2f9f</div>
@@ -209,7 +274,7 @@
 
 <div class="nav">
   <button onclick="go(-1)" aria-label="Previous">‹</button>
-  <span class="count" id="count">1 / 8</span>
+  <span class="count" id="count">1 / 11</span>
   <button onclick="go(1)" aria-label="Next">›</button>
 </div>
 <div class="hint">Use ← → or scroll</div>
